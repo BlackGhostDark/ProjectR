@@ -110,7 +110,7 @@ function scan(li,bx0,bx1,by0,by1,bk){
    x+=(L.adv[ch]||fs*.5);k++;
   }}
  return cnt}
-function drawBk(g,bk){g.globalAlpha=.68;for(let L=0;L<28;L++){const b=bk[L];if(!b.length)continue;for(let i=0;i<b.length;i+=6){g.fillStyle=`rgb(${b[i+3]},${b[i+4]},${b[i+5]})`;g.fillText(b[i+2],b[i],b[i+1])}}g.globalAlpha=1}
+function drawBk(g,bk){g.globalAlpha=.78;for(let L=0;L<28;L++){const b=bk[L];if(!b.length)continue;for(let i=0;i<b.length;i+=6){let r=b[i+3]/255,q=b[i+4]/255,bl=b[i+5]/255;const max=Math.max(r,q,bl),min=Math.min(r,q,bl),d=max-min;if(d>.015){let h=0;if(max===r)h=((q-bl)/d)%6;if(max===q)h=(bl-r)/d+2;if(max===bl)h=(r-q)/d+4;h=(h*60+360)%360;let s=d/(1-Math.abs(max+min-1))*1.55;s=cl(s,0,1);const l=(max+min)/2;const c=(1-Math.abs(2*l-1))*s;const x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;let rr=0,gg=0,bb=0;if(h<60){rr=c;gg=x}else if(h<120){rr=x;gg=c}else if(h<180){gg=c;bb=x}else if(h<240){gg=x;bb=c}else if(h<300){rr=x;bb=c}else{rr=c;bb=x}r=rr+m;q=gg+m;bl=bb+m}r=cl(r*255,0,255);q=cl(q*255,0,255);bl=cl(bl*255,0,255);g.fillStyle=`rgb(${r|0},${q|0},${bl|0})`;g.fillText(b[i+2],b[i],b[i+1])}}g.globalAlpha=1}
 function camT(){const sc=V*zm;return{s:sc,tx:cv.width/2-camX*sc,ty:cv.height/2-camY*sc}}
 function toWorld(px,py){const c=camT();return{x:(px-c.tx)/c.s,y:(py-c.ty)/c.s}}
 function drawVec(s,tx,ty){
