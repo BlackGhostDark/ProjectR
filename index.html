@@ -42,7 +42,7 @@ button.sel{border-color:currentColor}
 </style></head><body><main>
 <div class="hud"><span>words <b id="cnt">0</b></span><span>languages &amp; dialects <b id="lg">0</b></span></div>
 <div id="stage"><canvas id="c" width="1440" height="1800"></canvas><button id="start" type="button"><span>Toca para iniciar</span></button><div id="cap"></div><div id="signature">BLackGhost<small>de mí, para ti</small></div></div>
-<h1>POV: Escribi “TE AMO” 7,000 veces... hasta que las palabras se convirtieron en <em>ti</em> 🤍</h1>
+<h1>POV: Escribi “TE AMO” 27,000 veces... hasta que las palabras se convirtieron en <em>ti</em> 🤍</h1>
 <div class="bar">
 <button id="zo" aria-label="Alejar">−</button><button id="zi" aria-label="Acercar">+</button>
 <button id="restart">Volver a ver</button><button id="save">Guardar PNG</button>
@@ -192,7 +192,7 @@ function setCap(txt,end){
  el.textContent=txt;el.classList.add('on');
 }
 
-const CODE=[[0,'// Escribi "TE AMO" 7,000 veces... hasta que la carta se convirtio en ti ♥'],[1.2,'const words = loveIn(%N) // languages'],[2.6,"camera.zoomOut(from: 'Te AMO')"],[5.5,'words.become(myPhoto).blackAndWhite()'],[8.3,'cursor.visit(eye, lips, ring, hair)'],[9.8,'spot.colour().shine().float()']];
+const CODE=[[0,'// Escribi "TE AMO" 27,000 veces... hasta que la carta se convirtio en ti ♥'],[1.2,'const words = loveIn(%N) // languages'],[2.6,"camera.zoomOut(from: 'Te AMO')"],[5.5,'words.become(myPhoto).blackAndWhite()'],[8.3,'cursor.visit(eye, lips, ring, hair)'],[9.8,'spot.colour().shine().float()']];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const hl=s=>esc(s).replace(/(\/\/.*$)|('[^']*')|\b(const)\b|\b([a-zA-Z]+)(?=\()/g,(m,c,q,k,f)=>c?`<span class="c">${c}</span>`:q?`<span class="s">${q}</span>`:k?`<span class="k">${k}</span>`:`<span class="f">${f}</span>`);
 let lastHtml='';
